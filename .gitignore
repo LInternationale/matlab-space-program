@@ -1,0 +1,9 @@
+# Local runtime state and generated validation images
+/saves/
+/docs/msp/
+
+# Editor and OS files
+.DS_Store
+*.asv
+*.backup
+*~

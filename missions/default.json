@@ -1,0 +1,371 @@
+{
+  "SchemaVersion": 1,
+  "Missions": [
+    {
+      "Id": "orbit-return",
+      "Name": "入轨与回收",
+      "Description": "把航天器送入母星轨道，再安全带回地面。",
+      "Strategy": "orbit_return",
+      "Target": "home",
+      "Steps": [
+        {
+          "Id": "launch",
+          "Name": "发动机点火",
+          "Description": "点燃发动机开始飞行；已经在飞行中的航天器会直接确认这一项。",
+          "Requires": [],
+          "Conditions": [
+            {
+              "Kind": "launched"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "space",
+          "Name": "进入太空",
+          "Description": "越过母星的大气顶。飞行记录中的最高高度也会保留这次进展。",
+          "Requires": [
+            "launch"
+          ],
+          "Conditions": [
+            {
+              "Kind": "space_reached",
+              "Body": "home"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "orbit",
+          "Name": "建立稳定轨道",
+          "Description": "让近地点抬出大气，形成闭合轨道；已记录的母星入轨同样有效。",
+          "Requires": [
+            "space"
+          ],
+          "Conditions": [
+            {
+              "Kind": "orbit_recorded",
+              "Body": "home"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "return",
+          "Name": "进入返回轨迹",
+          "Description": "逆行减速，降低近地点，让航迹重新接近母星地表。",
+          "Requires": [
+            "orbit"
+          ],
+          "Conditions": [],
+          "AnyConditions": [
+            {
+              "Kind": "return_trajectory",
+              "Body": "home"
+            },
+            {
+              "Kind": "landed",
+              "Body": "home"
+            }
+          ]
+        },
+        {
+          "Id": "descent",
+          "Name": "下降接近母星",
+          "Description": "等待实际高度开始下降；观察地表相对速度和剩余高度。",
+          "Requires": [
+            "return"
+          ],
+          "Conditions": [],
+          "AnyConditions": [
+            {
+              "Kind": "descending",
+              "Body": "home"
+            },
+            {
+              "Kind": "landed",
+              "Body": "home"
+            }
+          ]
+        },
+        {
+          "Id": "slowdown",
+          "Name": "进入低空回收窗口",
+          "Description": "降至 2 km 以下，地表速度降到 400 m/s 以下；按实际条件准备开伞或动力减速。",
+          "Requires": [
+            "descent"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Body": "home",
+              "Op": "le",
+              "Value": 2000
+            },
+            {
+              "Kind": "surface_speed",
+              "Body": "home",
+              "Op": "le",
+              "Value": 400
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "land",
+          "Name": "安全接地",
+          "Description": "保持安全姿态和速度，在母星完成着陆或溅落。",
+          "Requires": [
+            "slowdown"
+          ],
+          "Conditions": [
+            {
+              "Kind": "landed",
+              "Body": "home"
+            }
+          ],
+          "AnyConditions": []
+        }
+      ]
+    },
+    {
+      "Id": "body-flyby",
+      "Name": "天体飞越",
+      "Description": "进入目标天体的引力范围，再沿真实轨迹飞离。",
+      "Strategy": "flyby",
+      "Target": "selected",
+      "Steps": [
+        {
+          "Id": "approach",
+          "Name": "进入目标引力范围",
+          "Description": "沿实际转移轨迹进入目标天体的引力范围。",
+          "Requires": [],
+          "Conditions": [
+            {
+              "Kind": "entered_soi"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "clearance",
+          "Name": "保持地表与大气外飞行",
+          "Description": "确认航天器位于目标天体的地表和大气之外，留出飞越空间。",
+          "Requires": [
+            "approach"
+          ],
+          "Conditions": [
+            {
+              "Kind": "outside_atmosphere"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "outbound",
+          "Name": "飞离近点",
+          "Description": "越过最近接近位置后，观察航天器相对目标天体开始远离。",
+          "Requires": [
+            "clearance"
+          ],
+          "Conditions": [],
+          "AnyConditions": [
+            {
+              "Kind": "outbound"
+            },
+            {
+              "Kind": "exited_soi"
+            }
+          ]
+        },
+        {
+          "Id": "departure",
+          "Name": "完成飞越",
+          "Description": "继续沿真实轨迹飞离目标的引力范围。",
+          "Requires": [
+            "outbound"
+          ],
+          "Conditions": [
+            {
+              "Kind": "exited_soi"
+            }
+          ],
+          "AnyConditions": []
+        }
+      ]
+    },
+    {
+      "Id": "body-orbit",
+      "Name": "天体轨道捕获",
+      "Description": "接近选定天体，减速建立不穿过大气或地表的轨道。",
+      "Strategy": "orbit_body",
+      "Target": "selected",
+      "Steps": [
+        {
+          "Id": "approach",
+          "Name": "进入目标引力范围",
+          "Description": "接近目标；若已在目标附近，可直接开始捕获和变轨。",
+          "Requires": [],
+          "Conditions": [
+            {
+              "Kind": "entered_soi"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "capture",
+          "Name": "建立引力束缚轨道",
+          "Description": "降低相对速度，使目标附近的轨道能量为负，得到有限远地点。",
+          "Requires": [
+            "approach"
+          ],
+          "Conditions": [
+            {
+              "Kind": "bound_orbit"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "periapsis",
+          "Name": "抬高安全近地点",
+          "Description": "调整速度方向和大小，让近地点高于目标大气和地表安全高度。",
+          "Requires": [
+            "capture"
+          ],
+          "Conditions": [
+            {
+              "Kind": "periapsis_clear"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "orbit",
+          "Name": "确认稳定目标轨道",
+          "Description": "确认航天器仍在目标引力范围内，且闭合轨道不穿过大气或地表。",
+          "Requires": [
+            "periapsis"
+          ],
+          "Conditions": [
+            {
+              "Kind": "orbit"
+            }
+          ],
+          "AnyConditions": []
+        }
+      ]
+    },
+    {
+      "Id": "body-land",
+      "Name": "天体软着陆",
+      "Description": "使用着陆器接近目标，控制地速与下降速度，安全停在地表。",
+      "Strategy": "land_body",
+      "Target": "selected",
+      "Steps": [
+        {
+          "Id": "approach",
+          "Name": "接近目标天体",
+          "Description": "进入目标引力范围；可以直接下降，也可以先绕飞再选择着陆时机。",
+          "Requires": [],
+          "Conditions": [
+            {
+              "Kind": "entered_soi"
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "descent",
+          "Name": "开始下降",
+          "Description": "使航天器实际接近地表；观察垂直速度，保留足够制动燃料。",
+          "Requires": [
+            "approach"
+          ],
+          "Conditions": [],
+          "AnyConditions": [
+            {
+              "Kind": "descending"
+            },
+            {
+              "Kind": "landed"
+            }
+          ]
+        },
+        {
+          "Id": "low",
+          "Name": "进入低空接近",
+          "Description": "降至目标地表 5 km 以内，持续监视剩余高度与制动余量。",
+          "Requires": [
+            "descent"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Op": "le",
+              "Value": 5000
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "horizontal",
+          "Name": "消除水平地速",
+          "Description": "在 5 km 以内将水平地速降至 20 m/s 以下，避免擦地。",
+          "Requires": [
+            "low"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Op": "le",
+              "Value": 5000
+            },
+            {
+              "Kind": "horizontal_speed",
+              "Op": "le",
+              "Value": 20
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "final",
+          "Name": "完成最后下降",
+          "Description": "在 100 m 以内将地表速度降至 12 m/s 以下，再继续减速接地。",
+          "Requires": [
+            "horizontal"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Op": "le",
+              "Value": 100
+            },
+            {
+              "Kind": "surface_speed",
+              "Op": "le",
+              "Value": 12
+            }
+          ],
+          "AnyConditions": []
+        },
+        {
+          "Id": "land",
+          "Name": "完成软着陆",
+          "Description": "保持机身直立，将最后接触速度和横向速度降至着陆器允许范围。",
+          "Requires": [
+            "final"
+          ],
+          "Conditions": [
+            {
+              "Kind": "landed"
+            }
+          ],
+          "AnyConditions": []
+        }
+      ]
+    }
+  ]
+}

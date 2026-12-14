@@ -1,0 +1,658 @@
+{
+  "SchemaVersion": 1,
+  "Id": "solar-system",
+  "Name": "太阳系 / SOLAR SYSTEM",
+  "Epoch": {
+    "JulianDate": 2460690.5,
+    "TimeScale": "TDB"
+  },
+  "Frame": {
+    "Id": "ECLIPJ2000",
+    "Description": "Solar-system barycentric geometric state vectors. Ecliptic of J2000.0; ICRF X-axis, +Z ecliptic north."
+  },
+  "Units": "SI",
+  "HomeBodyId": "earth",
+  "MissionFiles": [
+    "blue-ghost-1.json"
+  ],
+  "Launch": {
+    "BodyId": "earth",
+    "LatitudeDeg": 28.6084,
+    "LongitudeDeg": -80.6043,
+    "Altitude": 0,
+    "TargetAltitude": 200000,
+    "Parts": [
+      "深空着陆器",
+      "分离环",
+      "转移上面级",
+      "分离环",
+      "重型助推级"
+    ]
+  },
+  "Dynamics": {
+    "Ephemeris": "nbody",
+    "SpacecraftGravity": "nbody"
+  },
+  "Numerics": {
+    "EphemerisStepSeconds": 600,
+    "PrecomputeSeconds": 21600,
+    "AutomaticStepsPerFrame": 32
+  },
+  "Metadata": {
+    "ApparentSizeRendering": true,
+    "MapEphemerisFile": "map-orbits.mat",
+    "Description": "NASA/JPL Horizons · DE441 初态 · 2025-01-15 00:00 TDB。游戏按十个点质量数值传播。",
+    "EphemerisSource": "https://ssd.jpl.nasa.gov/horizons/",
+    "MassParameters": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "Radii": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+    "OrientationModel": "NAIF pck00011.tpc at epoch; subsequently uniform rotation",
+    "LaunchSite": "Kennedy Space Center LC-39A (approximate spherical coordinates)",
+    "CloseMapCompanions": true
+  },
+  "Bodies": [
+    {
+      "Id": "earth",
+      "MeanOrbitPeriodDays": 365.25635535,
+      "Name": "地球 Earth",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 398600435507000.0,
+      "Radius": 6371008.4,
+      "Color": [
+        0.28,
+        0.57,
+        0.84
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          -62411481458.09648,
+          132905152234.639,
+          19078520.94777673
+        ],
+        "Velocity": [
+          -27517.96864540302,
+          -12574.610394293471,
+          1.293812935555749
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          -0.5334478195906732,
+          0.10961810748893053,
+          -0.17100538696101547,
+          -0.8210812699817329
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          7.292115373194001e-05
+        ]
+      },
+      "Atmosphere": {
+        "Height": 102000,
+        "SeaLevelDensity": 1.225,
+        "ScaleHeight": 8500.0
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.28,
+          0.57,
+          0.84
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/earth-january.jpg",
+        "SurfaceMask": "textures/earth-land.png"
+      },
+      "Metadata": {
+        "HorizonsTarget": 399
+      }
+    },
+    {
+      "Id": "moon",
+      "Name": "月球 Moon",
+      "ParentId": "earth",
+      "Kind": "moon",
+      "Mu": 4902800118000.0,
+      "Radius": 1737400.0,
+      "Color": [
+        0.67,
+        0.66,
+        0.64
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          -62647368095.05305,
+          133209250845.0735,
+          45613677.30461061
+        ],
+        "Velocity": [
+          -28357.52364497117,
+          -13158.56735799637,
+          -51.48211447826423
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.8774752924435624,
+          -0.01190095576361291,
+          -0.006418386363686511,
+          -0.47943120749434276
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          2.6616994576329732e-06
+        ]
+      },
+      "Atmosphere": {
+        "Height": 0,
+        "SeaLevelDensity": 0,
+        "ScaleHeight": 1
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.67,
+          0.66,
+          0.64
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/lroc_color_poles_1k.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 301
+      }
+    },
+    {
+      "Id": "sun",
+      "Name": "太阳 Sun",
+      "ParentId": "",
+      "Kind": "star",
+      "Mu": 1.3271244004127942e+20,
+      "Radius": 695700000,
+      "Color": [
+        1,
+        0.83,
+        0.4
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          -842239450.3539631,
+          -742104283.4953165,
+          26605602.32373464
+        ],
+        "Velocity": [
+          12.477667855426649,
+          -6.0442229818009485,
+          -0.20725235124027408
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.3598564892010774,
+          -0.05156875879026095,
+          0.036607242761017754,
+          -0.9308619017201976
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          2.8653296576375425e-06
+        ]
+      },
+      "Atmosphere": {
+        "Height": 0,
+        "SeaLevelDensity": 0,
+        "ScaleHeight": 1
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          1,
+          0.83,
+          0.4
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/sun.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 10
+      }
+    },
+    {
+      "Id": "mercury",
+      "MeanOrbitPeriodDays": 87.969257175,
+      "Name": "水星 Mercury",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 22031868551000.0,
+      "Radius": 2439400.0,
+      "Color": [
+        0.6,
+        0.56,
+        0.52
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          -30479860327.13444,
+          -63426282947.573166,
+          -2377630270.985506
+        ],
+        "Velocity": [
+          34245.43940325588,
+          -18458.189985475252,
+          -4648.045911247413
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.9356880476214504,
+          0.022412226231641123,
+          0.05711756667356177,
+          -0.34745237548618285
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          1.2400141739494344e-06
+        ]
+      },
+      "Atmosphere": {
+        "Height": 0,
+        "SeaLevelDensity": 0,
+        "ScaleHeight": 1
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.6,
+          0.56,
+          0.52
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/mercury.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 199
+      }
+    },
+    {
+      "Id": "venus",
+      "MeanOrbitPeriodDays": 224.700799215,
+      "Name": "金星 Venus",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 324858592000000.0,
+      "Radius": 6051800.0,
+      "Color": [
+        0.9,
+        0.75,
+        0.54
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          29567323304.07269,
+          102699752832.47609,
+          -307417452.6199177
+        ],
+        "Velocity": [
+          -33702.73969229243,
+          9703.079308727683,
+          2078.528770983795
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.8427776850173776,
+          -0.009611944251320923,
+          0.0049511378484116166,
+          -0.5381532034639069
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          -2.9924494208700665e-07
+        ]
+      },
+      "Atmosphere": {
+        "Height": 190800,
+        "SeaLevelDensity": 65,
+        "ScaleHeight": 15900.0
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.9,
+          0.75,
+          0.54
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/venus.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 299
+      }
+    },
+    {
+      "Id": "mars",
+      "MeanOrbitPeriodDays": 686.9795859,
+      "Name": "火星 Mars",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 42828375816000.0,
+      "Radius": 3389500.0,
+      "Color": [
+        0.82,
+        0.42,
+        0.29
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          -104913206666.95111,
+          218889571138.26422,
+          7181288067.714542
+        ],
+        "Velocity": [
+          -20968.05331093248,
+          -8319.606065481446,
+          340.0969784361929
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.6336750249266964,
+          -0.1552599254361559,
+          0.17112257746135007,
+          -0.7382867883286915
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          7.088218070006562e-05
+        ]
+      },
+      "Atmosphere": {
+        "Height": 133200,
+        "SeaLevelDensity": 0.02,
+        "ScaleHeight": 11100.0
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.82,
+          0.42,
+          0.29
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/mars.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 4,
+        "GravityCenter": "Planetary system barycenter with combined system GM"
+      }
+    },
+    {
+      "Id": "jupiter",
+      "MeanOrbitPeriodDays": 4332.82012875,
+      "Name": "木星 Jupiter",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 1.267127641e+17,
+      "Radius": 69911000,
+      "Color": [
+        0.84,
+        0.69,
+        0.56
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          141446970486.4639,
+          746842700453.1703,
+          -6262295202.938854
+        ],
+        "Velocity": [
+          -12986.63142935545,
+          3053.964330642671,
+          277.9140406247722
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.9958782462627807,
+          0.01718045293935285,
+          -0.008855027337253588,
+          0.0886168107540751
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.00017585323445765458
+        ]
+      },
+      "Atmosphere": {
+        "Height": 324000,
+        "SeaLevelDensity": 0.16,
+        "ScaleHeight": 27000
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.84,
+          0.69,
+          0.56
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/jupiter.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 5,
+        "GravityCenter": "Planetary system barycenter with combined system GM"
+      }
+    },
+    {
+      "Id": "saturn",
+      "MeanOrbitPeriodDays": 10755.6986445,
+      "Name": "土星 Saturn",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 3.79405848418e+16,
+      "Radius": 58232000,
+      "Color": [
+        0.92,
+        0.82,
+        0.6
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          1415952614737.989,
+          -253248053187.5712,
+          -51972920344.682144
+        ],
+        "Velocity": [
+          1164.079446069562,
+          9488.625856559445,
+          -211.3494554023161
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.9695682192305219,
+          -0.23660217486962654,
+          0.05253592785361536,
+          0.034595597836673764
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.0001637849901848791
+        ]
+      },
+      "Atmosphere": {
+        "Height": 714000,
+        "SeaLevelDensity": 0.19,
+        "ScaleHeight": 59500.0
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.92,
+          0.82,
+          0.6
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/saturn.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 6,
+        "GravityCenter": "Planetary system barycenter with combined system GM"
+      }
+    },
+    {
+      "Id": "uranus",
+      "MeanOrbitPeriodDays": 30687.1530015,
+      "Name": "天王星 Uranus",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 5794556400000000.0,
+      "Radius": 25362000,
+      "Color": [
+        0.57,
+        0.85,
+        0.87
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          1653375043664.799,
+          2411250163549.5107,
+          -12464443974.42949
+        ],
+        "Velocity": [
+          -5666.574006310942,
+          3533.750988514729,
+          86.5321603590381
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.7528366470673459,
+          0.6462436000004733,
+          -0.1232380183779669,
+          -0.020459303925016274
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          -0.00010123719558981861
+        ]
+      },
+      "Atmosphere": {
+        "Height": 332400,
+        "SeaLevelDensity": 0.42,
+        "ScaleHeight": 27700.0
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.57,
+          0.85,
+          0.87
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/uranus.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 7,
+        "GravityCenter": "Planetary system barycenter with combined system GM"
+      }
+    },
+    {
+      "Id": "neptune",
+      "MeanOrbitPeriodDays": 60190.02963,
+      "Name": "海王星 Neptune",
+      "ParentId": "sun",
+      "Kind": "planet",
+      "Mu": 6836527100580000.0,
+      "Radius": 24622000,
+      "Color": [
+        0.33,
+        0.49,
+        0.85
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          4469208535471.063,
+          -88995729674.53693,
+          -101164759182.2726
+        ],
+        "Velocity": [
+          72.34812031983246,
+          5466.430881102941,
+          -114.2385924709814
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.9642880306046959,
+          0.1421899940969373,
+          0.20116433795266117,
+          -0.09728056716167657
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.000109313319438294
+        ]
+      },
+      "Atmosphere": {
+        "Height": 240000,
+        "SeaLevelDensity": 0.45,
+        "ScaleHeight": 20000
+      },
+      "Surface": {
+        "Fallback": "solid",
+        "Color": [
+          0.33,
+          0.49,
+          0.85
+        ],
+        "SurfaceType": "land",
+        "AlbedoTexture": "textures/neptune.jpg"
+      },
+      "Metadata": {
+        "HorizonsTarget": 8,
+        "GravityCenter": "Planetary system barycenter with combined system GM"
+      }
+    }
+  ]
+}

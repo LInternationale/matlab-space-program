@@ -1,0 +1,210 @@
+{
+  "SchemaVersion": 1,
+  "Missions": [
+    {
+      "Id": "blue-ghost-1",
+      "Name": "蓝色幽灵 1 号",
+      "Description": "以 2025 年蓝色幽灵 1 号为参照，从地球发射，建立停泊轨道，转移至月球并制动、软着陆。阶段由游戏中实际飞行状态判定。",
+      "Strategy": "land_body",
+      "Target": "moon",
+      "Steps": [
+        {
+          "Id": "launch",
+          "Name": "从地球发射",
+          "Description": "在地球发射台点火升空。",
+          "Requires": [],
+          "Conditions": [
+            {
+              "Kind": "launched",
+              "Body": "home"
+            }
+          ]
+        },
+        {
+          "Id": "parking",
+          "Name": "建立地球停泊轨道",
+          "Description": "在地球引力范围内建立近地点高于大气顶的稳定轨道。",
+          "Requires": [
+            "launch"
+          ],
+          "Conditions": [
+            {
+              "Kind": "orbit_recorded",
+              "Body": "home"
+            }
+          ]
+        },
+        {
+          "Id": "transfer",
+          "Name": "进入地月转移段",
+          "Description": "离开停泊轨道并升至距地表 5 万千米以上。",
+          "Requires": [
+            "parking"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Body": "home",
+              "Op": "ge",
+              "Value": 50000000
+            }
+          ]
+        },
+        {
+          "Id": "approach",
+          "Name": "进入月球引力范围",
+          "Description": "沿转移轨道进入月球的引力影响范围。",
+          "Requires": [
+            "transfer"
+          ],
+          "Conditions": [
+            {
+              "Kind": "entered_soi",
+              "Body": "target"
+            }
+          ]
+        },
+        {
+          "Id": "capture",
+          "Name": "近月制动捕获",
+          "Description": "在月球引力范围内减速，建立束缚轨道。",
+          "Requires": [
+            "approach"
+          ],
+          "Conditions": [
+            {
+              "Kind": "bound_orbit",
+              "Body": "target"
+            }
+          ]
+        },
+        {
+          "Id": "descent",
+          "Name": "近月下降",
+          "Description": "在距月面 20 千米以内下降。",
+          "Requires": [
+            "capture"
+          ],
+          "Conditions": [
+            {
+              "Kind": "descending",
+              "Body": "target"
+            },
+            {
+              "Kind": "altitude",
+              "Body": "target",
+              "Op": "le",
+              "Value": 20000
+            }
+          ]
+        },
+        {
+          "Id": "final",
+          "Name": "末段减速",
+          "Description": "进入月面上方 100 米以内，将地表相对速度降至 12 米每秒以下。",
+          "Requires": [
+            "descent"
+          ],
+          "Conditions": [
+            {
+              "Kind": "altitude",
+              "Body": "target",
+              "Op": "le",
+              "Value": 100
+            },
+            {
+              "Kind": "surface_speed",
+              "Body": "target",
+              "Op": "le",
+              "Value": 12
+            }
+          ]
+        },
+        {
+          "Id": "land",
+          "Name": "月面软着陆",
+          "Description": "由接地速度、姿态与目标天体接触判定确认月面软着陆。",
+          "Requires": [
+            "final"
+          ],
+          "Conditions": [
+            {
+              "Kind": "landed",
+              "Body": "target"
+            }
+          ]
+        }
+      ],
+      "TargetPeriapsisAltitude": 100000,
+      "HistoricalReference": {
+        "Source": "https://fireflyspace.com/news/blue-ghost-mission-1-live-updates/",
+        "SPICE": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/clps/clps_spice/spice_kernels/spk/",
+        "Events": [
+          {
+            "Id": "launch",
+            "Name": "猎鹰 9 号升空",
+            "Description": "从肯尼迪航天中心 39A 发射台升空。此段只有事件记录。",
+            "ReplayTime": "2025-01-15T06:11:00",
+            "Precision": "分钟"
+          },
+          {
+            "Id": "separation",
+            "Name": "探测器分离",
+            "Description": "与上面级分离，进入高椭圆地球轨道。",
+            "ReplayTime": "2025-01-15T07:17:00",
+            "Precision": "分钟"
+          },
+          {
+            "Id": "earth-orbit",
+            "Name": "地球调相轨道",
+            "Description": "首个公开轨迹样本。此后沿重建轨迹绕地调相。",
+            "ReplayTime": "first-track",
+            "Precision": "轨迹时间戳"
+          },
+          {
+            "Id": "transfer",
+            "Name": "地月转移",
+            "Description": "当地 2 月 8 日完成地月转移点火。此处 UTC 分钟由重建轨迹的加速度峰值估计。",
+            "ReplayTime": "2025-02-09T05:01:00",
+            "Precision": "重建估计（分钟）"
+          },
+          {
+            "Id": "lunar-capture",
+            "Name": "近月制动",
+            "Description": "持续 4 分 15 秒的月球轨道插入点火开始，探测器被月球捕获。",
+            "ReplayTime": "2025-02-14T01:51:00",
+            "Precision": "分钟"
+          },
+          {
+            "Id": "low-orbit",
+            "Name": "低月轨道",
+            "Description": "当地 2 月 24 日完成 16 秒圆化点火，进入低月轨道。此处 UTC 分钟由重建轨迹估计。",
+            "ReplayTime": "2025-02-24T06:39:00",
+            "Precision": "重建估计（分钟）"
+          },
+          {
+            "Id": "predicted-arc",
+            "Name": "下降轨道预报",
+            "Description": "巡航轨道确定数据截止。此后使用任务方预报轨迹，直至下降段导航数据开始。",
+            "ReplayTime": "predicted-arc",
+            "Precision": "轨迹时间戳"
+          },
+          {
+            "Id": "powered-descent",
+            "Name": "动力下降",
+            "Description": "机载导航滤波器的重建轨迹开始，记录制动与接近月面的过程。",
+            "ReplayTime": "powered-descent",
+            "Precision": "轨迹时间戳"
+          },
+          {
+            "Id": "touchdown",
+            "Name": "危海着陆",
+            "Description": "首个触地传感器触发。着陆点位于危海的北纬 18.562°、东经 61.810°。",
+            "ReplayTime": "touchdown",
+            "Precision": "轨迹时间戳"
+          }
+        ]
+      }
+    }
+  ]
+}

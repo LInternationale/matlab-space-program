@@ -1,0 +1,98 @@
+{
+  "SchemaVersion": 1,
+  "Id": "msp-single-home",
+  "Name": "单星基准 / SINGLE HOME",
+  "Epoch": {
+    "JulianDate": 2451545.0,
+    "TimeScale": "TDB"
+  },
+  "Frame": {
+    "Id": "MSP-Inertial",
+    "Description": "Right-handed inertial axes: XY is the reference plane, +Z its north; all initial states and angular elements use these axes."
+  },
+  "Units": "SI",
+  "HomeBodyId": "home",
+  "Launch": {
+    "BodyId": "home",
+    "LatitudeDeg": 0,
+    "LongitudeDeg": 0,
+    "Altitude": 0,
+    "TargetAltitude": 65000
+  },
+  "Dynamics": {
+    "Ephemeris": "kepler",
+    "SpacecraftGravity": "home-central"
+  },
+  "Bodies": [
+    {
+      "Id": "home",
+      "Name": "试验星 TEST WORLD",
+      "ParentId": "",
+      "Kind": "planet",
+      "Mu": 613125000000.0,
+      "Radius": 250000,
+      "Color": [
+        0.15,
+        0.29,
+        0.25
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.0005235987755982988
+        ]
+      },
+      "Atmosphere": {
+        "Height": 40000,
+        "SeaLevelDensity": 1.225,
+        "ScaleHeight": 5500
+      },
+      "Surface": {
+        "AlbedoTexture": "../test-system/textures/home-albedo.png",
+        "SurfaceMask": "../test-system/textures/home-mask.png",
+        "Projection": "equirectangular",
+        "LongitudeOffsetDeg": 0,
+        "Fallback": "legacy",
+        "Color": [
+          0.15,
+          0.29,
+          0.25
+        ],
+        "SurfaceType": "land"
+      },
+      "Gravity": {
+        "ReferenceRadius": 250000,
+        "J2": 0,
+        "Normalization": "unnormalized"
+      },
+      "Metadata": {
+        "Description": "Fictional compact home world; legacy gameplay parameters retained."
+      }
+    }
+  ],
+  "Metadata": {
+    "Description": "Single-home benchmark preserving the established launch-to-recovery dynamics."
+  }
+}

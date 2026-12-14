@@ -1,0 +1,226 @@
+{
+  "SchemaVersion": 1,
+  "Id": "msp-test-system",
+  "Name": "试验星系 / TEST SYSTEM",
+  "Epoch": {
+    "JulianDate": 2451545.0,
+    "TimeScale": "TDB"
+  },
+  "Frame": {
+    "Id": "MSP-Inertial",
+    "Description": "Right-handed inertial axes: XY is the reference plane, +Z its north; all initial states and angular elements use these axes."
+  },
+  "Units": "SI",
+  "HomeBodyId": "home",
+  "Launch": {
+    "BodyId": "home",
+    "LatitudeDeg": 0,
+    "LongitudeDeg": 0,
+    "Altitude": 0,
+    "TargetAltitude": 65000
+  },
+  "Dynamics": {
+    "Ephemeris": "nbody",
+    "SpacecraftGravity": "nbody"
+  },
+  "Numerics": {
+    "EphemerisStepSeconds": 10,
+    "PrecomputeSeconds": 21600
+  },
+  "Bodies": [
+    {
+      "Id": "home",
+      "Name": "试验星 TEST WORLD",
+      "ParentId": "",
+      "Kind": "planet",
+      "Mu": 613125000000.0,
+      "Radius": 250000,
+      "Color": [
+        0.15,
+        0.29,
+        0.25
+      ],
+      "Orbit": {
+        "Type": "cartesian",
+        "Frame": "inertial",
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.0005235987755982988
+        ]
+      },
+      "Atmosphere": {
+        "Height": 40000,
+        "SeaLevelDensity": 1.225,
+        "ScaleHeight": 5500
+      },
+      "Surface": {
+        "AlbedoTexture": "textures/home-albedo.png",
+        "SurfaceMask": "textures/home-mask.png",
+        "Projection": "equirectangular",
+        "LongitudeOffsetDeg": 0,
+        "Fallback": "legacy",
+        "Color": [
+          0.15,
+          0.29,
+          0.25
+        ],
+        "SurfaceType": "land"
+      },
+      "Gravity": {
+        "ReferenceRadius": 250000,
+        "J2": 0,
+        "Normalization": "unnormalized"
+      },
+      "Metadata": {
+        "Description": "Fictional compact home world; legacy gameplay parameters retained."
+      }
+    },
+    {
+      "Id": "lith",
+      "Name": "砾月 LITH",
+      "ParentId": "home",
+      "Kind": "moon",
+      "Mu": 1600000000.0,
+      "Radius": 42000,
+      "Color": [
+        0.51,
+        0.5,
+        0.47
+      ],
+      "Orbit": {
+        "Type": "keplerian",
+        "SemiMajorAxis": 1350000.0,
+        "Eccentricity": 0.12,
+        "InclinationDeg": 24,
+        "LongitudeAscendingNodeDeg": 35,
+        "ArgumentPeriapsisDeg": 42,
+        "TrueAnomalyDeg": 18
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.9890158633619168,
+          0.14780941112961063,
+          0.0,
+          0.0
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          0.0003490658503988659
+        ]
+      },
+      "Atmosphere": {
+        "Height": 0,
+        "SeaLevelDensity": 0,
+        "ScaleHeight": 1000
+      },
+      "Surface": {
+        "AlbedoTexture": "textures/lith-albedo.png",
+        "SurfaceMask": "textures/lith-mask.png",
+        "Projection": "equirectangular",
+        "LongitudeOffsetDeg": 0,
+        "Fallback": "solid",
+        "Color": [
+          0.51,
+          0.5,
+          0.47
+        ],
+        "SurfaceType": "land"
+      },
+      "Gravity": {
+        "ReferenceRadius": 42000,
+        "J2": 0,
+        "Normalization": "unnormalized"
+      },
+      "Metadata": {
+        "Description": "Inclined inner moon; the listed orbital elements define its initial state for mutual N-body integration."
+      }
+    },
+    {
+      "Id": "vela",
+      "Name": "帆月 VELA",
+      "ParentId": "home",
+      "Kind": "moon",
+      "Mu": 450000000.0,
+      "Radius": 28000,
+      "Color": [
+        0.43,
+        0.5,
+        0.6
+      ],
+      "Orbit": {
+        "Type": "keplerian",
+        "SemiMajorAxis": 4800000.0,
+        "Eccentricity": 0.21,
+        "InclinationDeg": 57,
+        "LongitudeAscendingNodeDeg": 138,
+        "ArgumentPeriapsisDeg": 77,
+        "TrueAnomalyDeg": 210
+      },
+      "Rotation": {
+        "Model": "uniform",
+        "Quaternion": [
+          0.8616291604415258,
+          0.0,
+          0.5075383629607041,
+          0.0
+        ],
+        "AngularVelocity": [
+          0,
+          0,
+          -0.0002731819698773733
+        ]
+      },
+      "Atmosphere": {
+        "Height": 0,
+        "SeaLevelDensity": 0,
+        "ScaleHeight": 1000
+      },
+      "Surface": {
+        "AlbedoTexture": "textures/vela-albedo.png",
+        "SurfaceMask": "textures/vela-mask.png",
+        "Projection": "equirectangular",
+        "LongitudeOffsetDeg": 0,
+        "Fallback": "solid",
+        "Color": [
+          0.43,
+          0.5,
+          0.6
+        ],
+        "SurfaceType": "land"
+      },
+      "Gravity": {
+        "ReferenceRadius": 28000,
+        "J2": 0,
+        "Normalization": "unnormalized"
+      },
+      "Metadata": {
+        "Description": "Outer inclined moon beyond twelve home radii; retrograde spin."
+      }
+    }
+  ],
+  "Metadata": {
+    "Description": "Three mutually gravitating point-mass bodies with precomputed numerical ephemerides. Spacecraft use the shared N-body field and the accelerating home-origin correction. Gravity harmonics remain extension metadata."
+  }
+}
